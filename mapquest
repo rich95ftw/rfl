@@ -1,0 +1,35 @@
+#!/bin/bash
+
+lat1=$1
+lon1=$2
+lat2=$3
+lon2=$4
+width=$5
+
+width="n"
+
+if [ "$lon2" = "" ]; then
+	printf "Usage mapquest lat1 lon1 lat2 lon2\n"
+	exit 1
+fi
+
+if [ "$width" = "w" ]; then
+	# Unfilled contour map, wider without color bar.
+	echo here because width=$width
+	w=929
+	l=692
+else
+	# Filled contour map.
+	w=743
+	l=692
+fi
+
+# Get your free key from Mapquest.  Mine is stored in file mqKey.
+KEY=$(cat mqKey)
+
+URL=https://www.mapquestapi.com/staticmap/v5/
+REQ="map?key=$KEY&boundingBox=$lat1,$lon1,$lat2,$lon2&margin=0"
+SIZE="&size=$w,$l"
+TYPE="&type=light"
+
+wget -O map.jpg $URL$REQ$SIZE$TYPE
