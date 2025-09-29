@@ -1,3 +1,6 @@
+# Background
+See https://udel.edu/~mm/rfl/
+
 # To modify gui:
 
   designer rflGui.ui
